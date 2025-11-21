@@ -1,0 +1,10 @@
+{
+  "deploy": {
+    "environmentVariables": [
+      {
+        "name": "RESEND_API_KEY",
+        "required": true
+      }
+    ]
+  }
+}

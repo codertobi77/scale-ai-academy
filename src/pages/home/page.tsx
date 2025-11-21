@@ -3,9 +3,18 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navigation from '../../components/base/Navigation';
 import Footer from '../../components/base/Footer';
+import { useAuthUser } from '../../hooks/useAuthUser';
+import { useCourses } from '../../hooks/useCourses';
+import { useProjects } from '../../hooks/useProjects';
+import { useEmail } from '../../hooks/useEmail';
 
 export default function Home() {
   const navigate = useNavigate();
+  const authUser = useAuthUser();
+  const { courses } = useCourses();
+  const { projects } = useProjects();
+  const { sendWelcomeEmail } = useEmail();
+  
   const [activeTab, setActiveTab] = useState('overview');
   const [promptText, setPromptText] = useState('Créez un plan marketing innovant pour une startup de technologie verte qui développe des panneaux solaires intelligents...');
   const [isSimulating, setIsSimulating] = useState(false);
@@ -82,28 +91,34 @@ export default function Home() {
                   demoSection.scrollIntoView({ behavior: 'smooth' });
                 }
               }}
-              className="bg-gradient-to-br from-blue-50 to-indigo-100 p-6 lg:p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+              className="bg-gradient-to-br from-blue-50 to-indigo-100 p-6 lg:p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
             >
-              <div className="w-12 h-12 lg:w-16 lg:h-16 bg-blue-600 rounded-lg flex items-center justify-center mb-4 lg:mb-6">
-                <i className="ri-terminal-line text-xl lg:text-2xl text-white"></i>
+              <div className="w-14 h-14 lg:w-16 lg:h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center mb-4 lg:mb-6 shadow-md">
+                <i className="ri-terminal-line text-2xl lg:text-3xl text-white"></i>
               </div>
-              <h3 className="text-lg lg:text-xl font-semibold text-gray-900 mb-2 lg:mb-3">Simulateur Prompt</h3>
-              <p className="text-gray-600 text-sm lg:text-base">
+              <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-2 lg:mb-3">Simulateur Prompt</h3>
+              <p className="text-gray-600 text-sm lg:text-base mb-4">
                 Testez et optimisez vos prompts en temps réel avec notre simulateur interactif avancé.
               </p>
+              <div className="inline-flex items-center text-indigo-600 font-medium text-sm">
+                Explorer <i className="ri-arrow-right-line ml-1 text-lg"></i>
+              </div>
             </div>
 
             <div 
               onClick={() => navigate('/courses')}
-              className="bg-gradient-to-br from-purple-50 to-pink-100 p-6 lg:p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+              className="bg-gradient-to-br from-purple-50 to-pink-100 p-6 lg:p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
             >
-              <div className="w-12 h-12 lg:w-16 lg:h-16 bg-purple-600 rounded-lg flex items-center justify-center mb-4 lg:mb-6">
-                <i className="ri-trophy-line text-xl lg:text-2xl text-white"></i>
+              <div className="w-14 h-14 lg:w-16 lg:h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-4 lg:mb-6 shadow-md">
+                <i className="ri-trophy-line text-2xl lg:text-3xl text-white"></i>
               </div>
-              <h3 className="text-lg lg:text-xl font-semibold text-gray-900 mb-2 lg:mb-3">Système de Badges</h3>
-              <p className="text-gray-600 text-sm lg:text-base">
+              <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-2 lg:mb-3">Système de Badges</h3>
+              <p className="text-gray-600 text-sm lg:text-base mb-4">
                 Gagnez des badges et débloquez des récompenses en progressant dans vos apprentissages.
               </p>
+              <div className="inline-flex items-center text-purple-600 font-medium text-sm">
+                Voir mes badges <i className="ri-arrow-right-line ml-1 text-lg"></i>
+              </div>
             </div>
 
             <div 
@@ -113,28 +128,34 @@ export default function Home() {
                   marketplaceSection.scrollIntoView({ behavior: 'smooth' });
                 }
               }}
-              className="bg-gradient-to-br from-green-50 to-emerald-100 p-6 lg:p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+              className="bg-gradient-to-br from-green-50 to-emerald-100 p-6 lg:p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
             >
-              <div className="w-12 h-12 lg:w-16 lg:h-16 bg-green-600 rounded-lg flex items-center justify-center mb-4 lg:mb-6">
-                <i className="ri-store-line text-xl lg:text-2xl text-white"></i>
+              <div className="w-14 h-14 lg:w-16 lg:h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mb-4 lg:mb-6 shadow-md">
+                <i className="ri-store-line text-2xl lg:text-3xl text-white"></i>
               </div>
-              <h3 className="text-lg lg:text-xl font-semibold text-gray-900 mb-2 lg:mb-3">Marketplace Templates</h3>
-              <p className="text-gray-600 text-sm lg:text-base">
+              <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-2 lg:mb-3">Marketplace Templates</h3>
+              <p className="text-gray-600 text-sm lg:text-base mb-4">
                 Accédez à une bibliothèque de templates IA prêts à utiliser pour vos projets.
               </p>
+              <div className="inline-flex items-center text-green-600 font-medium text-sm">
+                Parcourir <i className="ri-arrow-right-line ml-1 text-lg"></i>
+              </div>
             </div>
 
             <div 
               onClick={() => navigate('/projects')}
-              className="bg-gradient-to-br from-orange-50 to-red-100 p-6 lg:p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+              className="bg-gradient-to-br from-orange-50 to-red-100 p-6 lg:p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
             >
-              <div className="w-12 h-12 lg:w-16 lg:h-16 bg-orange-600 rounded-lg flex items-center justify-center mb-4 lg:mb-6">
-                <i className="ri-bar-chart-line text-xl lg:text-2xl text-white"></i>
+              <div className="w-14 h-14 lg:w-16 lg:h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-4 lg:mb-6 shadow-md">
+                <i className="ri-bar-chart-line text-2xl lg:text-3xl text-white"></i>
               </div>
-              <h3 className="text-lg lg:text-xl font-semibold text-gray-900 mb-2 lg:mb-3">Évaluation Auto</h3>
-              <p className="text-gray-600 text-sm lg:text-base">
+              <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-2 lg:mb-3">Évaluation Auto</h3>
+              <p className="text-gray-600 text-sm lg:text-base mb-4">
                 Évaluez automatiquement vos compétences avec nos outils d'analyse intelligents.
               </p>
+              <div className="inline-flex items-center text-orange-600 font-medium text-sm">
+                Commencer <i className="ri-arrow-right-line ml-1 text-lg"></i>
+              </div>
             </div>
           </div>
         </div>
@@ -154,7 +175,7 @@ export default function Home() {
 
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-6 lg:mb-12">
             {/* Plan Starter */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200 hover:shadow-xl transition-shadow duration-300">
               <div className="bg-gray-50 p-6 lg:p-8">
                 <div className="text-center">
                   <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-2">Starter</h3>
@@ -165,38 +186,46 @@ export default function Home() {
                   </div>
                   <button
                     onClick={() => navigate('/pricing')}
-                    className="w-full bg-gray-600 hover:bg-gray-700 text-white py-2.5 lg:py-3 px-4 lg:px-6 rounded-lg font-medium transition-colors whitespace-nowrap cursor-pointer text-sm lg:text-base"
+                    className="w-full bg-gray-600 hover:bg-gray-700 text-white py-3 lg:py-4 px-4 lg:px-6 rounded-lg font-medium transition-colors whitespace-nowrap cursor-pointer text-sm lg:text-base"
                   >
                     Commencer Gratuitement
                   </button>
                 </div>
               </div>
               <div className="bg-white p-6 lg:p-8">
-                <ul className="space-y-2 lg:space-y-3">
+                <ul className="space-y-3 lg:space-y-4">
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Accès aux cours de base</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Accès aux cours de base</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">3 projets guidés</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">3 projets guidés</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Support communauté</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Support communauté</span>
+                  </li>
+                  <li className="flex items-start opacity-50">
+                    <i className="ri-close-line text-gray-400 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-400 text-sm lg:text-base line-through">Templates premium</span>
+                  </li>
+                  <li className="flex items-start opacity-50">
+                    <i className="ri-close-line text-gray-400 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-400 text-sm lg:text-base line-through">Évaluation IA</span>
                   </li>
                 </ul>
               </div>
             </div>
 
             {/* Plan Pro */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden ring-2 ring-indigo-500 transform scale-100 lg:scale-105">
+            <div className="bg-white rounded-2xl shadow-xl overflow-hidden ring-2 ring-indigo-500 transform scale-100 lg:scale-105 hover:shadow-2xl transition-all duration-300 relative z-10">
               <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <span className="bg-indigo-500 text-white px-3 lg:px-4 py-1 rounded-full text-xs lg:text-sm font-medium">
+                <span className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-2 rounded-full text-xs lg:text-sm font-bold shadow-lg">
                   Plus Populaire
                 </span>
               </div>
-              <div className="bg-indigo-50 p-6 lg:p-8">
+              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 lg:p-8">
                 <div className="text-center">
                   <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-2">Pro</h3>
                   <p className="text-gray-600 mb-4 lg:mb-6 text-sm lg:text-base">Pour les professionnels</p>
@@ -206,37 +235,41 @@ export default function Home() {
                   </div>
                   <button
                     onClick={() => navigate('/pricing')}
-                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 lg:py-3 px-4 lg:px-6 rounded-lg font-medium transition-colors whitespace-nowrap cursor-pointer text-sm lg:text-base"
+                    className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 lg:py-4 px-4 lg:px-6 rounded-lg font-bold transition-all whitespace-nowrap cursor-pointer text-sm lg:text-base shadow-md hover:shadow-lg"
                   >
                     Essai Gratuit 14 Jours
                   </button>
                 </div>
               </div>
               <div className="bg-white p-6 lg:p-8">
-                <ul className="space-y-2 lg:space-y-3">
+                <ul className="space-y-3 lg:space-y-4">
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Accès à tous les cours</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Accès à tous les cours</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Projets illimités</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Projets illimités</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Support prioritaire</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Support prioritaire</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">50+ templates premium</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">50+ templates premium</span>
+                  </li>
+                  <li className="flex items-start">
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Évaluation IA</span>
                   </li>
                 </ul>
               </div>
             </div>
 
             {/* Plan Enterprise */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
-              <div className="bg-purple-50 p-6 lg:p-8">
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200 hover:shadow-xl transition-shadow duration-300">
+              <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-6 lg:p-8">
                 <div className="text-center">
                   <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
                   <p className="text-gray-600 mb-4 lg:mb-6 text-sm lg:text-base">Pour les équipes</p>
@@ -246,29 +279,29 @@ export default function Home() {
                   </div>
                   <button
                     onClick={() => navigate('/pricing')}
-                    className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2.5 lg:py-3 px-4 lg:px-6 rounded-lg font-medium transition-colors whitespace-nowrap cursor-pointer text-sm lg:text-base"
+                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-3 lg:py-4 px-4 lg:px-6 rounded-lg font-medium transition-all whitespace-nowrap cursor-pointer text-sm lg:text-base shadow hover:shadow-md"
                   >
                     Essai Gratuit 14 Jours
                   </button>
                 </div>
               </div>
               <div className="bg-white p-6 lg:p-8">
-                <ul className="space-y-2 lg:space-y-3">
+                <ul className="space-y-3 lg:space-y-4">
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Tout du plan Pro</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Tout du plan Pro</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Formation équipe</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Formation équipe</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Support 24/7</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Support 24/7</span>
                   </li>
                   <li className="flex items-start">
-                    <i className="ri-check-line text-green-500 mr-2 lg:mr-3 mt-0.5"></i>
-                    <span className="text-gray-600 text-sm">Analytics avancés</span>
+                    <i className="ri-check-line text-green-500 mr-3 mt-0.5 text-lg"></i>
+                    <span className="text-gray-700 text-sm lg:text-base">Analytics avancés</span>
                   </li>
                 </ul>
               </div>
@@ -705,7 +738,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-gray-700 text-sm lg:text-base">
-                "IA Academy m'a permis de maîtriser le prompt engineering en quelques semaines. Les projets pratiques sont excellents !"
+                "Scale AI Academy m'a permis de maîtriser le prompt engineering en quelques semaines. Les projets pratiques sont excellents !"
               </p>
               <div className="flex text-yellow-400 mt-4">
                 <i className="ri-star-fill text-sm"></i>

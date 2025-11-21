@@ -79,7 +79,7 @@ export default function Community() {
       title: "Hackathon IA Générative 2024",
       date: "22-23 Déc 2024",
       time: "48h non-stop",
-      speaker: "Équipe IA Academy",
+      speaker: "Équipe Scale AI Academy",
       attendees: 156,
       type: "Hackathon",
       image: "https://readdy.ai/api/search-image?query=Hackathon%20event%20with%20developers%20working%20on%20AI%20projects%2C%20collaborative%20coding%20environment%20with%20multiple%20screens%20and%20innovation%20atmosphere&width=300&height=200&seq=event-3&orientation=landscape"
@@ -138,7 +138,7 @@ export default function Community() {
       <section className="bg-gradient-to-r from-green-600 to-teal-600 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Communauté IA Academy
+            Communauté Scale AI Academy
           </h1>
           <p className="text-lg sm:text-xl text-green-100 max-w-3xl mx-auto">
             Connectez-vous avec des passionnés d'IA, partagez vos projets et apprenez ensemble
